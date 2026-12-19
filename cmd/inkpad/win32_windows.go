@@ -265,6 +265,23 @@ func fileDialog(h uintptr, save bool, initial string) (string, bool) {
 	return syscall.UTF16ToString(buf), true
 }
 
+func imageFileDialog(h uintptr) (string, bool) {
+	buf := make([]uint16, 4096)
+	var filter []uint16
+	for _, s := range []string{"Images (*.png;*.jpg;*.jpeg;*.bmp;*.gif)", "*.png;*.jpg;*.jpeg;*.bmp;*.gif", "All files (*.*)", "*.*"} {
+		u, _ := syscall.UTF16FromString(s)
+		filter = append(filter, u...)
+	}
+	filter = append(filter, 0)
+	o := openFileName{Owner: h, Filter: &filter[0], FilterIndex: 1, File: &buf[0], MaxFile: uint32(len(buf)),
+		DefExt: utf("png"), Flags: 0x80000 | 0x800 | 0x8 | 0x1000 | 0x4}
+	o.StructSize = uint32(unsafe.Sizeof(o))
+	if call(pGetOpenFileName, ptr(&o)) == 0 {
+		return "", false
+	}
+	return syscall.UTF16ToString(buf), true
+}
+
 // setChromeTheme keeps the native title bar and popup menus in step with the
 // selected editor palette.
 func setChromeTheme(h uintptr, dark bool) {

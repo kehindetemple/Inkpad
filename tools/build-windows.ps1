@@ -1,4 +1,4 @@
-param([string]$OutputPath = '..\..\outputs\Inkling-WithIcon.exe')
+param([string]$OutputPath = '..\..\outputs\Inkpad-WithIcon.exe')
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -14,11 +14,11 @@ New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
 
 Push-Location $root
 try {
-    go build -ldflags='-H windowsgui -s -w' -o $output .\cmd\inkling
+    go build -ldflags='-H windowsgui -s -w' -o $output .\cmd\inkpad
     if ($LASTEXITCODE -ne 0) {
         throw "go build failed with exit code $LASTEXITCODE"
     }
-    & (Join-Path $PSScriptRoot 'embed-icon.ps1') -Executable $output -IconPath (Join-Path $root 'cmd\inkling\Inkling.ico')
+    & (Join-Path $PSScriptRoot 'embed-icon.ps1') -Executable $output -IconPath (Join-Path $root 'cmd\inkpad\Inkpad.ico')
     if ($LASTEXITCODE -ne 0) {
         throw "Icon embedding failed with exit code $LASTEXITCODE"
     }

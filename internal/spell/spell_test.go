@@ -4,9 +4,9 @@ import (
 	"slices"
 	"testing"
 
-	"inkling/internal/data"
-	"inkling/internal/predict"
-	"inkling/internal/spell"
+	"inkpad/internal/data"
+	"inkpad/internal/predict"
+	"inkpad/internal/spell"
 )
 
 func load() *spell.Checker {

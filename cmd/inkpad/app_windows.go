@@ -9,14 +9,14 @@ import (
 	"syscall"
 	"time"
 
-	"inkling/internal/ai"
-	"inkling/internal/data"
-	"inkling/internal/editor"
-	"inkling/internal/predict"
-	"inkling/internal/spell"
+	"inkpad/internal/ai"
+	"inkpad/internal/data"
+	"inkpad/internal/editor"
+	"inkpad/internal/predict"
+	"inkpad/internal/spell"
 )
 
-const appName = "Inkling"
+const appName = "Inkpad"
 
 type tab struct {
 	ed        *editor.Editor
@@ -110,7 +110,7 @@ func (a *app) ed() *editor.Editor { return a.tabs[a.cur].ed }
 func (a *app) file(name string) string { return filepath.Join(a.dir, name) }
 
 func (a *app) loadSettings() {
-	a.cfg = settings{Autocorrect: true, Suggest: true, Wrap: true, Zoom: 100, FontFamily: "Consolas", FontSize: 16}
+	a.cfg = settings{Autocorrect: true, Suggest: true, Wrap: true, Zoom: 100, Theme: 1, FontFamily: "Consolas", FontSize: 16}
 	if base, err := os.UserConfigDir(); err == nil {
 		a.dir = filepath.Join(base, appName)
 		os.MkdirAll(a.dir, 0o700)
@@ -215,7 +215,7 @@ func (a *app) selectTab(i int) {
 func (a *app) title() {
 	mark := ""
 	if a.ed().Modified() {
-		mark = "• "
+		mark = "â€¢ "
 	}
 	s := mark + a.tab().name() + " - " + appName
 	if s != a.lastTitle {
@@ -238,7 +238,7 @@ func (a *app) open(path string) {
 	}
 	info, err := os.Stat(path)
 	if err == nil && info.Size() > maxFile {
-		messageBox(a.hwnd, "This file is larger than 20 MB, which Inkling cannot edit.", appName, 0x30)
+		messageBox(a.hwnd, "This file is larger than 20 MB, which Inkpad cannot edit.", appName, 0x30)
 		return
 	}
 	b, err := os.ReadFile(path)
