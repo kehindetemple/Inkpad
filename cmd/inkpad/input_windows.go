@@ -77,7 +77,7 @@ func (a *app) findNext(forward bool) {
 	}
 	a.message = ""
 	if !a.ed().Find(string(a.find), forward) {
-		a.message = "No match for â€œ" + string(a.find) + "â€"
+		a.message = "No match for \"" + string(a.find) + "\""
 	}
 	a.reveal()
 }
@@ -217,11 +217,11 @@ func (a *app) insertList(numbered bool) {
 	to = editor.Pos{Line: to.Line, Col: len(e.Lines[to.Line].R)}
 	lines := strings.Split(e.Range(from, to), "\n")
 	for i, line := range lines {
-		line = strings.TrimLeft(line, "â€¢*-0123456789. ")
+		line = strings.TrimLeft(line, "*-0123456789. ")
 		if numbered {
 			line = strconv.Itoa(i+1) + ". " + line
 		} else {
-			line = "â€¢ " + line
+			line = "* " + line
 		}
 		lines[i] = line
 	}
@@ -232,7 +232,7 @@ func (a *app) chooseTable() {
 	var items []item
 	for _, n := range []int{2, 3, 4, 5} {
 		n := n
-		items = append(items, item{text: strconv.Itoa(n) + " Ã— " + strconv.Itoa(n) + " table", do: func() { a.insertTable(n, n) }})
+		items = append(items, item{text: strconv.Itoa(n) + " x " + strconv.Itoa(n) + " table", do: func() { a.insertTable(n, n) }})
 	}
 	a.popup(items, 12, a.px(tabsH+menuH+toolbarH))
 }
@@ -495,7 +495,7 @@ func (a *app) chooseTheme() {
 		i, name := i, name
 		items = append(items, item{text: name, checked: a.cfg.Theme == i, do: func() { a.setTheme(i) }})
 	}
-	items = append(items, item{text: "Custom color wheelâ€¦", checked: a.cfg.Theme == 4, do: a.openCustomTheme})
+	items = append(items, item{text: "Custom color wheel...", checked: a.cfg.Theme == 4, do: a.openCustomTheme})
 	a.popup(items, 12, a.px(tabsH+menuH+toolbarH))
 }
 
@@ -575,9 +575,9 @@ func (a *app) showMenu(name string, x, y int) {
 	case "File":
 		m = []item{
 			{text: "New tab\tCtrl+N", do: a.newTab},
-			{text: "Openâ€¦\tCtrl+O", do: a.openDialog},
+			{text: "Open...\tCtrl+O", do: a.openDialog},
 			{text: "Save\tCtrl+S", do: func() { a.save(false) }},
-			{text: "Save asâ€¦\tCtrl+Shift+S", do: func() { a.save(true) }},
+			{text: "Save as...\tCtrl+Shift+S", do: func() { a.save(true) }},
 			sep,
 			{text: "Close tab\tCtrl+W", do: func() { a.closeTab(a.cur) }},
 			{text: "Exit", do: a.close},
@@ -585,9 +585,9 @@ func (a *app) showMenu(name string, x, y int) {
 	case "Edit":
 		m = append([]item{{text: "Undo\tCtrl+Z", do: e.Undo}, {text: "Redo\tCtrl+Y", do: e.Redo}, sep}, a.editItems()...)
 		m = append(m, sep,
-			item{text: "Findâ€¦\tCtrl+F", do: func() { a.openFind(false) }},
+			item{text: "Find...\tCtrl+F", do: func() { a.openFind(false) }},
 			item{text: "Find next\tF3", do: func() { a.findNext(true) }},
-			item{text: "Replaceâ€¦\tCtrl+H", do: func() { a.openFind(true) }},
+			item{text: "Replace...\tCtrl+H", do: func() { a.openFind(true) }},
 			item{text: "Insert image...", do: a.insertImage},
 			item{text: "Resize image on current line...", do: a.resizeImage},
 			item{text: "Time/Date\tF5", do: a.timeDate})
@@ -599,9 +599,9 @@ func (a *app) showMenu(name string, x, y int) {
 			sep,
 			{text: "Word wrap", checked: a.cfg.Wrap, do: func() { a.cfg.Wrap = !a.cfg.Wrap; a.tab().left = 0; a.saveSettings() }},
 			sep,
-			{text: "Font familyâ€¦", do: a.chooseFont},
-			{text: "Font sizeâ€¦", do: a.chooseFontSize},
-			{text: "Appearance / app colorâ€¦", do: a.chooseTheme},
+			{text: "Font family...", do: a.chooseFont},
+			{text: "Font size...", do: a.chooseFontSize},
+			{text: "Appearance / app color...", do: a.chooseTheme},
 		}
 	case "AI":
 		m = []item{
@@ -615,7 +615,7 @@ func (a *app) showMenu(name string, x, y int) {
 				a.ai.Enabled = !a.ai.Enabled
 				a.saveAI()
 			}},
-			{text: "Online AI settingsâ€¦", do: a.openAISettings},
+			{text: "Online AI settings...", do: a.openAISettings},
 			sep,
 			{text: "Forget learned words", do: func() {
 				if a.predict != nil && messageBox(a.hwnd, "Forget everything Inkpad learned from your typing?", appName, 0x24) == 6 {
@@ -646,7 +646,7 @@ func (a *app) contextMenu(x, y int) {
 			m = append(m, item{text: alt, do: func() { e.Replace(s, t, alt); e.Refresh() }})
 		}
 		if !a.spell.Known(word) {
-			m = append(m, item{text: "Add â€œ" + word + "â€ to dictionary", do: func() { a.addWord(word) }})
+			m = append(m, item{text: "Add \"" + word + "\" to dictionary", do: func() { a.addWord(word) }})
 		}
 		if len(m) > 0 {
 			m = append(m, item{})

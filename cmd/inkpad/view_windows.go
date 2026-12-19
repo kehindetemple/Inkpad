@@ -644,11 +644,11 @@ func (a *app) drawToolbar(dc uintptr) {
 		}
 		x += a.px(7)
 	}
-	button(106, a.effectiveFontFamily()+" â–¾", "Font family", false, a.chooseFont)
-	button(52, strconv.Itoa(a.effectiveFontSize())+" â–¾", "Font size", false, a.chooseFontSize)
+	button(106, a.effectiveFontFamily()+" v", "Font family", false, a.chooseFont)
+	button(52, strconv.Itoa(a.effectiveFontSize())+" v", "Font size", false, a.chooseFontSize)
 	sep()
-	button(48, "H1 â–¾", "Heading style", false, a.chooseHeading)
-	button(34, "â‰¡", "Bulleted list", false, func() { a.insertList(false) })
+	button(48, "H1 v", "Heading style", false, a.chooseHeading)
+	button(34, "=", "Bulleted list", false, func() { a.insertList(false) })
 	button(34, "1.", "Numbered list", false, func() { a.insertList(true) })
 	sep()
 	style := a.effectiveStyle()
@@ -657,13 +657,13 @@ func (a *app) drawToolbar(dc uintptr) {
 	button(32, "U", "Underline", style.Underline, func() { a.toggleFormat("underline") })
 	button(32, "S", "Strikethrough", style.Strike, func() { a.toggleFormat("strike") })
 	sep()
-	button(36, "â†—", "Insert link", false, a.insertLink)
-	button(36, "â–¦", "Insert table", false, a.chooseTable)
+	button(36, "Link", "Insert link", false, a.insertLink)
+	button(36, "Tbl", "Insert table", false, a.chooseTable)
 	button(36, "IMG", "Insert and resize image", false, a.insertImage)
-	button(48, "A â–¾", "Font color", false, a.chooseColor)
-	button(38, "xâ‚‚", "Subscript", style.Subscript, func() { a.toggleFormat("subscript") })
+	button(48, "A v", "Font color", false, a.chooseColor)
+	button(38, "x2", "Subscript", style.Subscript, func() { a.toggleFormat("subscript") })
 	button(38, "AA", "Uppercase", false, a.uppercase)
-	button(40, "ðŸŽ™", "Speech to text", false, a.startVoiceTyping)
+	button(40, "Mic", "Speech to text", false, a.startVoiceTyping)
 	sep()
 	if x+a.px(70) <= limit {
 		a.toolbarThemeButton(dc, x, cy, bh)
@@ -678,7 +678,7 @@ func (a *app) toolbarThemeButton(dc uintptr, x, y, h int) {
 		bg = cHover
 	}
 	a.roundFill(dc, x, y, w, h, a.px(6), bg)
-	a.label(dc, x+a.px(8), y, h, "â—", cAccent)
+	a.label(dc, x+a.px(8), y, h, "*", cAccent)
 	a.label(dc, x+a.px(24), y, h, "Theme", cText)
 	a.buttons = append(a.buttons, button{r: r, do: a.chooseTheme, title: "Choose app theme"})
 }
@@ -715,7 +715,7 @@ func (a *app) drawTabs(dc uintptr) {
 		a.roundFill(dc, x, y, w-a.px(3), tabH, a.px(7), bg)
 		name := t.name()
 		if t.ed.Modified() {
-			name = "â€¢ " + name
+			name = "* " + name
 		}
 		r := []rune(name)
 		off := a.uiAdvances(dc, r)
@@ -723,7 +723,7 @@ func (a *app) drawTabs(dc uintptr) {
 		a.text(dc, x+a.px(10), y+(tabH-a.uiH)/2, r, off, fg, &clip)
 		i := i
 		cx := x + w - a.px(30)
-		a.label(dc, cx+a.px(8), y, tabH, "Ã—", fg)
+		a.label(dc, cx+a.px(8), y, tabH, "X", fg)
 		a.closeButtons = append(a.closeButtons, button{r: rect{int32(x), 0, int32(x + w), int32(h)}, do: func() { a.closeTab(i) }, title: "Close tab"})
 		a.buttons = append(a.buttons,
 			button{r: rect{int32(cx), int32(y), int32(cx + a.px(24)), int32(h)}, do: func() { a.closeTab(i) }, title: "Close tab"},
@@ -742,12 +742,12 @@ func (a *app) drawWindowButtons(dc uintptr, x, w, h int) {
 		name, glyph string
 		do          func()
 	}{
-		{"Minimize", "âˆ’", a.minimizeWindow},
-		{"Maximize", "â–¡", a.toggleMaximize},
-		{"Close", "Ã—", a.closeWindow},
+		{"Minimize", "_", a.minimizeWindow},
+		{"Maximize", "[ ]", a.toggleMaximize},
+		{"Close", "X", a.closeWindow},
 	}
 	if call(pIsZoomed, a.hwnd) != 0 {
-		items[1].name, items[1].glyph = "Restore", "â"
+		items[1].name, items[1].glyph = "Restore", "[]"
 	}
 	for i, item := range items {
 		left := x + i*w
@@ -822,7 +822,7 @@ func (a *app) drawFind(dc uintptr) {
 	x := row(y, 1, "Find", a.find)
 	x += a.btn(dc, x, y+a.px(7), h-a.px(14), "Previous", cChrome, cText, func() { a.findNext(false) })
 	x += a.btn(dc, x, y+a.px(7), h-a.px(14), "Next", cChrome, cText, func() { a.findNext(true) })
-	a.btn(dc, x, y+a.px(7), h-a.px(14), "Ã—", cChrome, cText, a.closeFind)
+	a.btn(dc, x, y+a.px(7), h-a.px(14), "X", cChrome, cText, a.closeFind)
 	if a.replaceOpen {
 		y += h
 		x = row(y, 2, "Replace", a.repl)
@@ -1030,13 +1030,13 @@ func (a *app) drawStatus(dc uintptr) {
 	left := fmt.Sprintf("Ln %d, Col %d", e.Caret.Line+1, e.Caret.Col+1)
 	note := a.message
 	if _, _, orig, ok := e.LastFix(); ok {
-		note = "Corrected â€œ" + orig + "â€ (Backspace to undo)"
+		note = "Corrected \"" + orig + "\" (Backspace to undo)"
 	}
 	if note == "" && a.focus == 0 && a.focused && !a.lastTyped.IsZero() && time.Since(a.lastTyped) < 1100*time.Millisecond {
-		note = "Typingâ€¦"
+		note = "Typing..."
 	}
 	if note == "" && a.spell == nil {
-		note = "Loading dictionaryâ€¦"
+		note = "Loading dictionary..."
 	}
 	if note == "" && e.Ghost() != "" {
 		note = "Tab to accept"

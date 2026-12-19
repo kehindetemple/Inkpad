@@ -215,7 +215,7 @@ func (a *app) selectTab(i int) {
 func (a *app) title() {
 	mark := ""
 	if a.ed().Modified() {
-		mark = "â€¢ "
+		mark = "* "
 	}
 	s := mark + a.tab().name() + " - " + appName
 	if s != a.lastTitle {
