@@ -517,7 +517,7 @@ func (a *app) startVoiceTyping() {
 	call(pKeybdEvent, 'H', 0, 0, 0)
 	call(pKeybdEvent, 'H', 0, 2, 0)
 	call(pKeybdEvent, 0x5B, 0, 2, 0)
-	a.message = "Windows voice typing opened â€” choose its microphone to dictate"
+	a.message = "Windows voice typing opened - choose its microphone to dictate"
 }
 
 type item struct {
