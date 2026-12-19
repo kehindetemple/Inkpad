@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"inkling/internal/data"
-	"inkling/internal/predict"
+	"inkpad/internal/data"
+	"inkpad/internal/predict"
 )
 
 var m = predict.New(data.Words(), data.Bigrams(), data.Corpus)

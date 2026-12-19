@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)][string]$Executable,
-    [string]$IconPath = (Join-Path $PSScriptRoot '..\cmd\inkling\Inkling.ico')
+    [string]$IconPath = (Join-Path $PSScriptRoot '..\cmd\inkpad\Inkpad.ico')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,14 +14,14 @@ if (-not (Test-Path -LiteralPath $IconPath -PathType Leaf)) {
     throw "Icon not found: $IconPath"
 }
 
-if (-not ('Inkling.NativeResource' -as [type])) {
+if (-not ('Inkpad.NativeResource' -as [type])) {
     Add-Type -TypeDefinition @'
 using System;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace Inkling {
+namespace Inkpad {
     public static class NativeResource {
         [DllImport("kernel32.dll", EntryPoint="BeginUpdateResourceW", CharSet=CharSet.Unicode, SetLastError=true)]
         private static extern IntPtr BeginUpdateResource(string fileName, [MarshalAs(UnmanagedType.Bool)] bool deleteExistingResources);
@@ -116,5 +116,5 @@ namespace Inkling {
 '@
 }
 
-[Inkling.NativeResource]::SetIcon($Executable, $IconPath)
+[Inkpad.NativeResource]::SetIcon($Executable, $IconPath)
 Write-Host "Embedded $IconPath in $Executable"

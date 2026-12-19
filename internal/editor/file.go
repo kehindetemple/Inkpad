@@ -101,7 +101,7 @@ func Encode(s string, f Format) ([]byte, Format) {
 
 // WriteFile saves safely: a temporary file is written first and then renamed.
 func WriteFile(path string, b []byte) error {
-	t, err := os.CreateTemp(filepath.Dir(path), ".inkling-*")
+	t, err := os.CreateTemp(filepath.Dir(path), ".inkpad-*")
 	if err != nil {
 		return err
 	}

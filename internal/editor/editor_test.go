@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	"inkling/internal/data"
-	"inkling/internal/editor"
-	"inkling/internal/predict"
-	"inkling/internal/spell"
+	"inkpad/internal/data"
+	"inkpad/internal/editor"
+	"inkpad/internal/predict"
+	"inkpad/internal/spell"
 )
 
 var checker = spell.New(data.Words())

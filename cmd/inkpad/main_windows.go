@@ -1,4 +1,4 @@
-// Inkling is a small plain-text editor with autocorrect and next-word suggestions.
+// Inkpad is a small plain-text editor with autocorrect and next-word suggestions.
 package main
 
 import (
@@ -11,13 +11,13 @@ import (
 	"unsafe"
 )
 
-//go:embed Inkling.ico
+//go:embed Inkpad.ico
 var journalICO embed.FS
 
 func itoa(n int) string { return strconv.Itoa(n) }
 
 func appIcon() uintptr {
-	data, err := journalICO.ReadFile("Inkling.ico")
+	data, err := journalICO.ReadFile("Inkpad.ico")
 	if err != nil || len(data) < 22 {
 		return 0
 	}
@@ -176,7 +176,7 @@ func main() {
 	a.dpi, a.blink = 96, true
 	a.loadSettings()
 	inst := call(pGetModuleHandle, 0)
-	class := utf("InklingWindow")
+	class := utf("InkpadWindow")
 	icon := appIcon()
 	if icon == 0 {
 		icon = call(user32.NewProc("LoadIconW"), 0, 32512)
@@ -197,7 +197,7 @@ func main() {
 	}
 	a.hwnd = h
 	// Remove any native caption that Windows may have retained, leaving only
-	// the themed caption and controls drawn by Inkling.
+	// the themed caption and controls drawn by Inkpad.
 	const gwlStyle = ^uintptr(15) // GWL_STYLE (-16)
 	style := call(pGetWindowLongPtr, h, gwlStyle)
 	style &^= 0x00C00000 // WS_CAPTION
